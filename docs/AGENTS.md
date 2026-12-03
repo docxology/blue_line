@@ -9,10 +9,12 @@
 ## Layout
 - Contract and procedure docs at this level (`reports.md`, `development.md`,
   `publication.md`, `extensibility.md`, `claim_boundaries.md`), plus
-  `manuscript/`, `releases/` and `reviews/`.
+  `manuscript/` and `releases/`.
+- Technical inventories live in [reference/](reference/README.md). Dated
+  implementation and audit records live in [reviews/](reviews/README.md).
 
 ## Gotchas
-- Documented commands must stay runnable: they are exercised by the suite
-  (`scripts/*.py`, `uv run pytest`, `uv run ruff check src tests scripts`).
+- Keep command examples aligned with the [development setup](development.md)
+  and [tested entry points](reference/verification.md).
 - Do not hardcode derived numbers or digests in prose; they are generated from
   the live package and checked by test.

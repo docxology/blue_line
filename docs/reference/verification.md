@@ -14,8 +14,8 @@ sets the test paths, verbose output and the coverage floor.
   running package rather than compared against prose.
 - Regression batteries hold executed counterexamples for date, JSON,
   coherence, explanation and boundary findings.
-- Scripts are additionally covered as subprocesses against real data, so a
-  documented command that stops working fails the suite.
+- The registry checker, declaration reader, figure builder and formalism
+  ledger generator have subprocess coverage against real data.
+  [Subprocess tests](../../tests/test_scripts_cli.py)
 
 Coverage of `src` is enforced at the floor in `[tool.coverage.report]`.
-Documentation recipes are checked through real native runs, not prose matching.
