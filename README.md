@@ -1,5 +1,7 @@
 # blue_line
 
+**Publication:** blue_line — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.22833490](https://doi.org/10.5281/zenodo.22833490) · [Cite this work](CITATION.cff)
+
 A stewardship instrument for maintained commitments: systems, obligations,
 and relationships to past work.
 
