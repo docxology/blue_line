@@ -31,8 +31,7 @@ a raster provenance sidecar; it does not certify a fully pinned portable runtime
 
 Write a dated release packet with current-run gate evidence and a CHANGELOG entry.
 Obtain one independent read-only audit of the full diff against the review packet
-before tagging. Commit, annotate `vX.Y.Z`, push main and tag through the GitVault
-repository lease, and verify both remote refs resolve to the release commit.
+before tagging. Commit, annotate `vX.Y.Z`, push main and tag with ordinary Git after checking ownership, and verify both remote refs resolve to the release commit.
 
 The owner authorized the November 8, 2026 GitHub Release campaign with the
 existing public repositories' Zenodo hooks left active. That is dated authority,
