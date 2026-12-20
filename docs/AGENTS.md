@@ -12,6 +12,9 @@
   `manuscript/` and `releases/`.
 - Technical inventories live in [reference/](reference/README.md). Dated
   implementation and audit records live in [reviews/](reviews/README.md).
+- The [API index](api/README.md) routes callers to the contract owners. The
+  [asset guide](assets/README.md) inventories tracked illustrations and points
+  to the manuscript figure producer.
 
 ## Gotchas
 - Keep command examples aligned with the [development setup](development.md)
