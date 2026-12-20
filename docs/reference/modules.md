@@ -16,8 +16,8 @@ Runtime package. Pure standard library, frozen dataclasses, no mocking.
 | `report.py` | Versioned replay reports and the declaration worklist |
 | `envelope.py` | `line.report-envelope/1.0` construction and eligibility |
 | `ledger.py` | Formalism claim ledger derived from the live package |
-| `examples.py` | Regenerates prepared declarations, envelopes and companion reports under `data/` |
-| `publication.py` | Local version consistency checks and manuscript bundle packaging; DOI identity and external publication are separate |
+| [`examples.py`](../../src/blue_line/examples.py) | Reads authored declarations and contexts, then regenerates envelopes, companion reports and bindings under `data/` |
+| [`publication.py`](../../src/blue_line/publication.py) | Checks local package version agreement and packages rendered manuscripts. The [publication procedure](../publication.md) governs DOI and external release verification. |
 | `cli.py` | Command bodies for the thin `scripts/` entrypoints |
 | `version.py` | Package version marker |
 | `figures/` | Deterministic figure specs, SVG/PNG builders |
@@ -25,3 +25,9 @@ Runtime package. Pure standard library, frozen dataclasses, no mocking.
 See the [report contract](../reports.md) and [claim register](../claim_boundaries.md)
 for behavior. The supporting guides cover [figures](figures.md),
 [data](data.md), [envelopes](envelopes.md) and [verification](verification.md).
+
+The [API index](../api/README.md) lists the public exports from
+`blue_line.__all__`. Use the [release version rules](../publication.md) when
+changing behavior. Replay requires the recorded schema, registry and evaluator
+version. Reproduce older reports with the matching evaluator and preserve the
+schema identities in archived release packets.
