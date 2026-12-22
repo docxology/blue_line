@@ -15,5 +15,5 @@
 - The cover is symbolic artwork, encoding no registry counts or measured care.
   PNG byte identity requires matching renderer, fonts, libraries and environment;
   the raster provenance sidecar records an execution, not a portable runtime seal.
-- The retained DOI identifies the previous published version. A new version DOI
-  awaits Daniel's reserve-first publication step.
+- The v0.3.2 Zenodo deposit identifies the released source archive. The
+  v0.1.0 deposit identifies an earlier working-paper PDF.
