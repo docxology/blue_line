@@ -2,17 +2,16 @@
 
 ## Source citation and archive objects
 
-Source edition **0.3.2**, dated November 9, 2026. Cite inspected source
-through <https://github.com/docxology/blue_line> with its version and exact revision.
-A source declaration, GitHub Release, source archive, and rendered manuscript
-are separate objects; each needs its own publication and qualification evidence.
+For source edition **0.3.2**, cite the [verified Zenodo source ZIP](https://doi.org/10.5281/zenodo.24124418).
+The deposit contains `docxology/blue_line-v0.3.2.zip`. Every file matches
+the [v0.3.2 Git tag](https://github.com/docxology/blue_line/tree/v0.3.2).
+Cite a later checkout by repository and exact revision. A source declaration,
+GitHub Release, source archive, and rendered manuscript each have their own
+publication and qualification evidence.
 
-Previously verified source archive: **0.3.1** /
-<https://doi.org/10.5281/zenodo.24069451>. That identifier names the released
-SOURCE ZIP only, not this later source or a standalone rendered manuscript.
-The retained older title/DOI reference (`10.5281/zenodo.22833490`) remains
-historical; its exact edition version is not established here. Later source
-is cited by repository until its exact edition/object is independently verified.
+The [v0.3.1 archive](https://doi.org/10.5281/zenodo.24069451) is a separate
+source ZIP. The [v0.1.0 working paper](https://doi.org/10.5281/zenodo.22833490),
+published September 18, 2026, contains one file, `blue_line_combined.pdf`.
 
 Choose a semver greater than all current declarations and remote tags. Behavior
 changes require at least a minor increment. Synchronize package, pyproject/lock,
