@@ -16,9 +16,10 @@ from blue_line.version import __version__
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("mutation", ["none", "version"])
+@pytest.mark.parametrize("mutation", ["none", "version", "license"])
 def test_publication_gate_with_real_negative_controls(tmp_path, mutation, capsys):
     for name in (
+        "LICENSE",
         "pyproject.toml",
         "CITATION.cff",
         ".zenodo.json",
@@ -32,6 +33,13 @@ def test_publication_gate_with_real_negative_controls(tmp_path, mutation, capsys
     if mutation == "version":
         cff.write_text(
             cff.read_text().replace(f"version: {__version__}", "version: 999.0.0")
+        )
+    if mutation == "license":
+        config = tmp_path / "docs/manuscript/config.yaml"
+        config.write_text(
+            config.read_text().replace(
+                '  license: "Apache-2.0"', '  license: "CC-BY-4.0"'
+            )
         )
     assert check_publication_main(tmp_path) == (0 if mutation == "none" else 1)
     assert ("FAIL" in capsys.readouterr().out) == (mutation != "none")
@@ -54,7 +62,7 @@ def test_example_regeneration_is_idempotent_on_real_files(tmp_path):
 def test_new_scripts_work_as_subprocesses(tmp_path):
     for name in ("src", "scripts", "data", "docs/manuscript"):
         shutil.copytree(ROOT / name, tmp_path / name)
-    for name in ("pyproject.toml", "CITATION.cff", ".zenodo.json"):
+    for name in ("pyproject.toml", "CITATION.cff", ".zenodo.json", "LICENSE"):
         shutil.copyfile(ROOT / name, tmp_path / name)
     result = subprocess.run(
         [sys.executable, str(tmp_path / "scripts/gen_examples.py")],

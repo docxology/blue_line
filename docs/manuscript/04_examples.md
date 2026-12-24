@@ -15,9 +15,11 @@ STALE and the file verdict is STALE. Nothing failed; nobody visited.
 
 ## An unmatched scan
 
-A file tagged only data, declaring nothing. No commitment matches, the
-verdict is OUTSIDE_SCOPE, and the note reads that nothing was read. The
-instrument declines to manufacture an opinion.
+A declaration with no tags and nothing declared. No commitment matches, the
+verdict is OUTSIDE_SCOPE, and the note records that nothing was read. The
+instrument declines to manufacture an opinion. Every tag in the reviewed
+vocabulary applies to at least one commitment, so a declaration tagged with a
+valid family is in scope and receives findings.
 
 ## Renewal and a future declaration
 

@@ -47,6 +47,15 @@ def test_empty_scan_set_fails_closed(review_date):
     assert any("nothing was read" in note for note in reading.intake_notes)
 
 
+def test_valid_tag_is_never_unmatched(review_date):
+    reading = read_file(
+        CommitmentFile(description="data only", tags=frozenset({"data"})),
+        as_of=review_date,
+    )
+    assert reading.status is FileStatus.NEEDS_ATTENTION
+    assert reading.findings
+
+
 def test_blank_description_blocks(review_date):
     reading = read_file(CommitmentFile(description="   "), as_of=review_date)
     assert reading.status is FileStatus.OUTSIDE_SCOPE

@@ -23,3 +23,14 @@ def test_readme_alt_text_uses_live_registry_count():
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     commitment_count = len(blue_line.BLUE_COMMITMENTS)
     assert f"{commitment_count}-commitment registry" in readme
+
+
+def test_readme_version_banner_uses_live_version():
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    assert f"**Blue Line v{blue_line.__version__}**" in readme
+
+
+def test_architecture_overview_uses_live_figure_count():
+    svg = (REPO / "docs/assets/architecture-overview.svg").read_text(encoding="utf-8")
+    figure_count = len(blue_line.FIGURE_SPECS)
+    assert f"{figure_count} deterministic figures" in svg
