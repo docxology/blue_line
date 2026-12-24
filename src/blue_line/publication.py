@@ -31,7 +31,44 @@ def publication_checks(repo: Path) -> tuple[tuple[str, bool, str], ...]:
     results.append(
         (".zenodo.json", zenodo.get("version") == __version__, "version consistency")
     )
+    results.extend(_license_checks(repo, zenodo))
     return tuple(results)
+
+
+def _license_checks(
+    repo: Path, zenodo: dict[str, object]
+) -> list[tuple[str, bool, str]]:
+    canonical = "Apache-2.0"
+    results: list[tuple[str, bool, str]] = []
+    license_text = (repo / "LICENSE").read_text(encoding="utf-8")
+    results.append(
+        (
+            "LICENSE",
+            "Apache License" in license_text and "Version 2.0" in license_text,
+            "license text",
+        )
+    )
+    for filename, pattern in (
+        ("CITATION.cff", r"^license: (\S+)$"),
+        ("docs/manuscript/config.yaml", r'^  license: "([^"]+)"$'),
+    ):
+        text = (repo / filename).read_text(encoding="utf-8")
+        match = re.search(pattern, text, re.MULTILINE)
+        results.append(
+            (
+                filename,
+                match is not None and match[1] == canonical,
+                "license consistency",
+            )
+        )
+    results.append(
+        (
+            ".zenodo.json",
+            zenodo.get("license") == canonical.lower(),
+            "license consistency",
+        )
+    )
+    return results
 
 
 def check_publication_main(repo: Path) -> int:

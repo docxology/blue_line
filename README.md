@@ -90,3 +90,7 @@ finite resource exposure or compare a disruption exercise with recovery targets.
 Copper allocation and Iron recovery findings do not establish consent, grant
 permission, or compensate for Red refusals or missing Violet consent. Public
 orientation is not access to any private instrument's source or provenance.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

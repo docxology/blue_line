@@ -19,3 +19,6 @@ sets the test paths, verbose output and the coverage floor.
   [Subprocess tests](../../tests/test_scripts_cli.py)
 
 Coverage of `src` is enforced at the floor in `[tool.coverage.report]`.
+The [CI workflow](../../.github/workflows/ci.yml) runs lint and the
+coverage-enforced suite on Python 3.11 and 3.15 for every pull request, and
+`main` branch protection requires those checks before merging.
