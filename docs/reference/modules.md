@@ -17,7 +17,7 @@ Runtime package. Pure standard library, frozen dataclasses, no mocking.
 | `envelope.py` | `line.report-envelope/1.0` construction and eligibility |
 | `ledger.py` | Formalism claim ledger derived from the live package |
 | [`examples.py`](../../src/blue_line/examples.py) | Reads authored declarations and contexts, then regenerates envelopes, companion reports and bindings under `data/` |
-| [`publication.py`](../../src/blue_line/publication.py) | Checks local package version agreement and packages rendered manuscripts. The [publication procedure](../publication.md) governs DOI and external release verification. |
+| [`publication.py`](../../src/blue_line/publication.py) | Checks local package version, license and current DOI agreement and packages rendered manuscripts. The [publication procedure](../publication.md) governs external release verification. |
 | `cli.py` | Command bodies for the thin `scripts/` entrypoints |
 | `version.py` | Package version marker |
 | `figures/` | Deterministic figure specs, SVG/PNG builders |

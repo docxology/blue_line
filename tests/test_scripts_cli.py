@@ -8,13 +8,23 @@ import subprocess
 import sys
 from pathlib import Path
 
-
+import pytest
 from blue_line.figures import FIGURE_SPECS
 from blue_line.ledger import build_formalism_ledger
 from blue_line.serialization import registry_digest
+from blue_line.version import __version__
 
 REPO = Path(__file__).resolve().parents[1]
 PY = sys.executable
+
+ZERO_ARGUMENT_SCRIPTS = (
+    "build_figures.py",
+    "check_registry.py",
+    "gen_formalism_ledger.py",
+    "gen_examples.py",
+    "check_publication.py",
+    "build_manuscript_bundle.py",
+)
 
 
 def _run(script: str, *args: str) -> subprocess.CompletedProcess[str]:
@@ -29,6 +39,15 @@ def _run(script: str, *args: str) -> subprocess.CompletedProcess[str]:
 def test_check_registry_cli_passes():
     result = _run("check_registry.py")
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("script", ZERO_ARGUMENT_SCRIPTS)
+def test_zero_argument_scripts_reject_arguments(script):
+    result = _run(script, "--unexpected")
+    assert result.returncode == 2
+    assert "usage:" in result.stderr
+    assert script in result.stderr
+    assert not result.stdout
 
 
 def test_read_file_cli_maintained():
@@ -134,3 +153,90 @@ def test_gen_ledger_script(tmp_path: Path):
     assert json.loads(
         (sandbox / "data" / "formalism_claim_ledger.json").read_text()
     ) == (build_formalism_ledger())
+
+
+def test_gen_examples_script(tmp_path: Path):
+    sandbox = _sandbox(tmp_path)
+    shutil.copytree(
+        REPO / "data" / "declared_files", sandbox / "data" / "declared_files"
+    )
+    shutil.copyfile(
+        REPO / "data" / "example_contexts.json",
+        sandbox / "data" / "example_contexts.json",
+    )
+    result = subprocess.run(
+        [PY, str(sandbox / "scripts" / "gen_examples.py")],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, result.stderr
+    assert (sandbox / "data" / "envelopes" / "blue_line_worked.json").is_file()
+
+
+def test_check_publication_script(tmp_path: Path):
+    sandbox = _sandbox(tmp_path)
+    for name in ("LICENSE", "pyproject.toml", "CITATION.cff", ".zenodo.json"):
+        shutil.copyfile(REPO / name, sandbox / name)
+    shutil.copytree(REPO / "docs" / "manuscript", sandbox / "docs" / "manuscript")
+    result = subprocess.run(
+        [PY, str(sandbox / "scripts" / "check_publication.py")],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_build_manuscript_bundle_script(tmp_path: Path):
+    sandbox = _sandbox(tmp_path)
+    pdf = sandbox / "output" / "pdf" / "blue_line_combined.pdf"
+    pdf.parent.mkdir(parents=True, exist_ok=True)
+    pdf.write_bytes(b"%PDF-1.4\n")
+    web = sandbox / "output" / "web"
+    (web / "assets").mkdir(parents=True, exist_ok=True)
+    (web / "index.html").write_text("<html></html>", encoding="utf-8")
+    (web / "assets" / "app.js").write_text("// app", encoding="utf-8")
+    figures = sandbox / "output" / "figures"
+    figures.mkdir(parents=True, exist_ok=True)
+    (figures / "blue_registry_map.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    result = subprocess.run(
+        [PY, str(sandbox / "scripts" / "build_manuscript_bundle.py")],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, result.stderr
+    archive = sandbox / "output" / f"blue_line-v{__version__}-manuscript.zip"
+    assert archive.is_file()
+
+
+def test_render_manuscript_rejects_missing_template_root(tmp_path: Path):
+    result = _run(
+        "render_manuscript.py", "--template-root", str(tmp_path / "missing-template")
+    )
+    assert result.returncode == 2
+    assert "template-root" in result.stderr
+    assert "Traceback" not in result.stderr
+    assert not result.stdout
+
+
+def test_render_manuscript_rejects_missing_variables(tmp_path: Path):
+    sandbox = _sandbox(tmp_path)
+    template_root = tmp_path / "template"
+    template_root.mkdir()
+    result = subprocess.run(
+        [
+            PY,
+            str(sandbox / "scripts" / "render_manuscript.py"),
+            "--template-root",
+            str(template_root),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 2
+    assert "manuscript_variables.json" in result.stderr
+    assert "Traceback" not in result.stderr
+    assert not result.stdout

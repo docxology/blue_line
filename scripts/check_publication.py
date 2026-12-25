@@ -3,7 +3,16 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from blue_line.publication import check_publication_main
+from blue_line.cli import reject_arguments  # noqa: E402
+from blue_line.publication import check_publication_main  # noqa: E402
+
+
+def main(argv: list[str] | None = None) -> int:
+    rejected = reject_arguments("check_publication.py", argv)
+    if rejected is not None:
+        return rejected
+    return check_publication_main(Path(__file__).resolve().parents[1])
+
 
 if __name__ == "__main__":
-    raise SystemExit(check_publication_main(Path(__file__).resolve().parents[1]))
+    raise SystemExit(main())

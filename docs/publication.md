@@ -34,7 +34,7 @@ before tagging. Commit, annotate `vX.Y.Z`, push main and tag with ordinary Git a
 
 The owner authorized the November 8, 2026 GitHub Release campaign with the
 existing public repositories' Zenodo hooks left active. That is dated authority,
-not a receipt for this candidate or blanket future authorization. For a future
+not a receipt for a specific edition or blanket future authorization. For a future
 owner-authorized release, inspect authenticated hooks immediately before
 publication, retain the authorized integration, and independently verify each
 resulting archive's repository, tag, version, and contents. Normal authorized
@@ -46,5 +46,6 @@ Until its actual record is verified, no new DOI is asserted. Keep previously
 verified identifiers assigned to their historical versions. Never guess a DOI
 or amend an immutable tag to insert one learned afterward. Without explicit
 archive-publication authority, a Zenodo hook or inconclusive hook observation
-still blocks a Release object. PyPI publication, private-source disclosure, and
-new deposit automation for private siblings remain unauthorized.
+still blocks a Release object. PyPI publication, disclosure of restricted
+material, and new deposit automation for sibling repositories remain
+unauthorized.

@@ -70,7 +70,12 @@ def canonical_input(file: CommitmentFile) -> dict[str, object]:
         "description": file.description,
         "tags": sorted(file.tags),
         "evidence": sorted(file.evidence),
-        "dated_evidence": [asdict(s) for s in sorted(file.dated_evidence, key=lambda s: (s.label, s.noted_on or ""))],
+        "dated_evidence": [
+            asdict(s)
+            for s in sorted(
+                file.dated_evidence, key=lambda s: (s.label, s.noted_on or "")
+            )
+        ],
         "declared_owner": file.declared_owner,
         "declared_next_review": file.declared_next_review,
         "source_reference": file.source_reference,
@@ -83,10 +88,12 @@ def context_digest(context: EvaluationContext) -> str:
 
 def replay_digest(reading: StewardshipReading) -> str:
     """Bind context and registry version separately from the legacy projection."""
-    return content_digest({
-        "schema_version": "blue_line.replay/1.0",
-        "projection": canonical_reading(reading),
-        "registry_version": reading.registry_version,
-        "context": asdict(reading.context) if reading.context is not None else None,
-        "review_notes": list(reading.review_notes),
-    })
+    return content_digest(
+        {
+            "schema_version": "blue_line.replay/1.0",
+            "projection": canonical_reading(reading),
+            "registry_version": reading.registry_version,
+            "context": asdict(reading.context) if reading.context is not None else None,
+            "review_notes": list(reading.review_notes),
+        }
+    )

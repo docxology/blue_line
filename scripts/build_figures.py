@@ -7,11 +7,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from blue_line.cli import reject_arguments  # noqa: E402
 from blue_line.figures import build_all, figure_ids  # noqa: E402
 from blue_line.figures.build import build_png  # noqa: E402
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    rejected = reject_arguments("build_figures.py", argv)
+    if rejected is not None:
+        return rejected
     out_dir = Path(__file__).resolve().parents[1] / "output" / "figures"
     emitted = build_all(out_dir)
     for figure_id in figure_ids():

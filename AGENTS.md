@@ -34,6 +34,8 @@ see line_set `docs/extensibility.md`).
 uv sync
 uv run pytest tests/ --cov=src --cov-report=term   # all green, cov >= 90
 uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
+uvx --from basedpyright==1.40.2 basedpyright src/blue_line --level error
 uv run python scripts/build_figures.py
 uv run python scripts/check_registry.py
 uv run pytest tests/test_formalism_claim_ledger.py

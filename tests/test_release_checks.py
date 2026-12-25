@@ -45,6 +45,38 @@ def test_publication_gate_with_real_negative_controls(tmp_path, mutation, capsys
     assert ("FAIL" in capsys.readouterr().out) == (mutation != "none")
 
 
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "docs/manuscript/config.yaml",
+        "CITATION.cff",
+        ".zenodo.json",
+        "docs/manuscript/references.bib",
+    ],
+)
+def test_publication_gate_rejects_doi_drift_in_metadata(tmp_path, filename, capsys):
+    for name in (
+        "LICENSE",
+        "pyproject.toml",
+        "CITATION.cff",
+        ".zenodo.json",
+        "docs/manuscript/config.yaml",
+        "docs/manuscript/references.bib",
+    ):
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, target)
+    target = tmp_path / filename
+    original = target.read_text(encoding="utf-8")
+    assert "10.5281/zenodo.24124418" in original
+    target.write_text(
+        original.replace("10.5281/zenodo.24124418", "10.5281/zenodo.99999999"),
+        encoding="utf-8",
+    )
+    assert check_publication_main(tmp_path) == 1
+    assert "FAIL" in capsys.readouterr().out
+
+
 def test_example_regeneration_is_idempotent_on_real_files(tmp_path):
     shutil.copytree(ROOT / "data/declared_files", tmp_path / "data/declared_files")
     shutil.copyfile(
@@ -98,6 +130,26 @@ def test_new_scripts_work_as_subprocesses(tmp_path):
         check=False,
     )
     assert rejected.returncode == 1
+    cff.write_text(
+        cff.read_text(encoding="utf-8").replace(
+            "version: 999.0.0", f"version: {__version__}"
+        ),
+        encoding="utf-8",
+    )
+    config = tmp_path / "docs/manuscript/config.yaml"
+    config.write_text(
+        config.read_text(encoding="utf-8").replace(
+            "10.5281/zenodo.24124418", "10.5281/zenodo.99999999"
+        ),
+        encoding="utf-8",
+    )
+    doi_rejected = subprocess.run(
+        [sys.executable, str(publication_script)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert doi_rejected.returncode == 1
 
 
 @pytest.mark.parametrize(

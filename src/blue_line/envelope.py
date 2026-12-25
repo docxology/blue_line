@@ -33,9 +33,15 @@ def envelope_matches_reading(reading: StewardshipReading) -> bool:
 
     if reading.status is FileStatus.OUTSIDE_SCOPE or not reading.findings:
         return False
-    if not isinstance(reading.registry_version, str) or not reading.registry_version.strip():
+    if (
+        not isinstance(reading.registry_version, str)
+        or not reading.registry_version.strip()
+    ):
         return False
-    if not isinstance(reading.registry_digest, str) or re.fullmatch(r"[0-9a-f]{64}", reading.registry_digest) is None:
+    if (
+        not isinstance(reading.registry_digest, str)
+        or re.fullmatch(r"[0-9a-f]{64}", reading.registry_digest) is None
+    ):
         return False
     try:
         parsed = date.fromisoformat(reading.read_as_of)
@@ -53,14 +59,17 @@ def envelope_matches_reading(reading: StewardshipReading) -> bool:
         and context.read_as_of == reading.read_as_of
         and context.evaluator_version == reading.registry_version
         and reading.normalized_input is not None
-        and context.input_digest == content_digest(canonical_input(reading.normalized_input))
+        and context.input_digest
+        == content_digest(canonical_input(reading.normalized_input))
     )
 
 
 class EnvelopeEligibilityError(ValueError):
     def __init__(self, field: str) -> None:
         self.field = field
-        super().__init__(f"{field}: envelope requires an applicable reading and nonblank identifiers")
+        super().__init__(
+            f"{field}: envelope requires an applicable reading and nonblank identifiers"
+        )
 
 
 def _is_scalar_text(value: object) -> bool:

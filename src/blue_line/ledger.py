@@ -69,12 +69,22 @@ def write_formalism_ledger(repo: Path) -> Path:
     out = Path(repo) / "data" / "formalism_claim_ledger.json"
     payload = build_formalism_ledger()
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload, indent=2, sort_keys=True) + chr(10), encoding="utf-8")
+    out.write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + chr(10), encoding="utf-8"
+    )
     variables = Path(repo) / "output" / "data" / "manuscript_variables.json"
     variables.parent.mkdir(parents=True, exist_ok=True)
-    variables.write_text(json.dumps({
-        "freshness_window_default_days": DEFAULT_MAX_SIGNAL_AGE_DAYS,
-        "registry_count": len(BLUE_COMMITMENTS),
-        "registry_digest": registry_digest(),
-    }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    variables.write_text(
+        json.dumps(
+            {
+                "freshness_window_default_days": DEFAULT_MAX_SIGNAL_AGE_DAYS,
+                "registry_count": len(BLUE_COMMITMENTS),
+                "registry_digest": registry_digest(),
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     return out

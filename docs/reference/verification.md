@@ -14,11 +14,12 @@ sets the test paths, verbose output and the coverage floor.
   running package rather than compared against prose.
 - Regression batteries hold executed counterexamples for date, JSON,
   coherence, explanation and boundary findings.
-- The registry checker, declaration reader, figure builder and formalism
-  ledger generator have subprocess coverage against real data.
+- The thin scripts have subprocess coverage against real data, including
+  argument rejection and render-input failure paths.
   [Subprocess tests](../../tests/test_scripts_cli.py)
 
 Coverage of `src` is enforced at the floor in `[tool.coverage.report]`.
-The [CI workflow](../../.github/workflows/ci.yml) runs lint and the
-coverage-enforced suite on Python 3.11 and 3.15 for every pull request, and
-`main` branch protection requires those checks before merging.
+The [CI workflow](../../.github/workflows/ci.yml) runs lint, format check, the
+pinned type gate and the coverage-enforced suite on Python 3.11 and 3.15 for
+every pull request, and `main` branch protection requires those checks before
+merging.

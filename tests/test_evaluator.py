@@ -143,7 +143,10 @@ def test_malformed_dated_record_is_set_aside(review_date):
         ),
         as_of=review_date,
     )
-    assert any("unreadable" in note or "without a usable label" in note for note in reading.intake_notes)
+    assert any(
+        "unreadable" in note or "without a usable label" in note
+        for note in reading.intake_notes
+    )
 
 
 def test_future_dated_signal_not_fresh(review_date):
@@ -151,9 +154,7 @@ def test_future_dated_signal_not_fresh(review_date):
         CommitmentFile(
             description="claims care from the future",
             tags=frozenset({"code", "docs"}),
-            dated_evidence=(
-                CareSignal(label="handover_note", noted_on="2027-01-01"),
-            ),
+            dated_evidence=(CareSignal(label="handover_note", noted_on="2027-01-01"),),
             evidence=frozenset(CODE_DOCS_ALL - {"handover_note"}),
         ),
         as_of=review_date,
@@ -222,9 +223,7 @@ def test_zero_window_counts_recent_as_stale(review_date):
         CommitmentFile(
             description="yesterday is already old here",
             tags=frozenset({"code", "docs"}),
-            dated_evidence=(
-                CareSignal(label="handover_note", noted_on="2026-07-31"),
-            ),
+            dated_evidence=(CareSignal(label="handover_note", noted_on="2026-07-31"),),
             evidence=frozenset(CODE_DOCS_ALL - {"handover_note"}),
         ),
         as_of=review_date,

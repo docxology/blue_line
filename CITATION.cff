@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite proposed source version 0.3.2 through its repository. The references identify earlier editions, not this candidate or a standalone manuscript."
+message: "Cite source version 0.3.2 through its verified source archive DOI 10.5281/zenodo.24124418. The references identify historical editions, not a standalone manuscript."
 title: blue_line
 type: software
 authors:
@@ -16,6 +16,7 @@ abstract: >-
 identifiers:
   - type: url
     value: "https://github.com/docxology/blue_line"
+doi: "10.5281/zenodo.24124418"
 license: Apache-2.0
 repository-code: "https://github.com/docxology/blue_line"
 references:
@@ -25,7 +26,7 @@ references:
       - family-names: Friedman
         given-names: Daniel Ari
     doi: "10.5281/zenodo.22833490"
-    notes: "Retained earlier published edition; its exact version is not established here. Not an identifier for this candidate."
+    notes: "Historical v0.1.0 working paper; not an identifier for version 0.3.2."
   - type: software
     title: blue_line
     version: "0.3.1"
@@ -33,4 +34,4 @@ references:
       - family-names: Friedman
         given-names: Daniel Ari
     doi: "10.5281/zenodo.24069451"
-    notes: "Previously verified source ZIP only; not a standalone rendered manuscript or this proposed edition."
+    notes: "Historical source ZIP from version 0.3.1; not a standalone rendered manuscript or an identifier for version 0.3.2."

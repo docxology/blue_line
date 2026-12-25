@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -11,6 +12,8 @@ import blue_line
 import pytest
 from blue_line.figures import FIGURE_SPECS, build_all, build_cover_png, figure_ids
 from blue_line.serialization import registry_digest
+
+REPO = Path(__file__).resolve().parents[1]
 
 
 def test_build_all_emits_svg_and_manifest(tmp_output: Path):
@@ -88,6 +91,24 @@ def test_png_build_records_renderer_and_content_provenance(tmp_output):
         == hashlib.sha256(Path(receipt["renderer_path"]).read_bytes()).hexdigest()
     )
     assert receipt["platform"]
+
+
+def test_manuscript_embeds_figures_and_configures_cover():
+    manuscript = "\n".join(
+        path.read_text(encoding="utf-8")
+        for path in sorted((REPO / "docs" / "manuscript").glob("*.md"))
+    )
+    config = (REPO / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    cover = next(spec for spec in FIGURE_SPECS if spec.figure_id == "blue_line_cover")
+    assert f'image: "../../output/figures/{cover.figure_id}.png"' in config
+    for spec in FIGURE_SPECS:
+        if spec.figure_id == cover.figure_id:
+            continue
+        embed = (
+            rf"\.\./\.\./output/figures/{spec.figure_id}\.png\)"
+            rf"\{{#{re.escape(spec.label)}\}}"
+        )
+        assert re.search(embed, manuscript), spec.figure_id
 
 
 def test_rasterized_figure_registry_points_at_rendered_file(tmp_output):

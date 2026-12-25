@@ -83,7 +83,9 @@ def test_good_signals_pass_through():
         )
     )
     assert file is not None
-    assert file.dated_evidence == (CareSignal(label="check_run", noted_on="2026-08-01"),)
+    assert file.dated_evidence == (
+        CareSignal(label="check_run", noted_on="2026-08-01"),
+    )
 
 
 def test_description_stripped():
@@ -105,6 +107,21 @@ def test_unknown_tag_note_and_strict_block():
     assert file2 is None
     assert status2 is FileStatus.OUTSIDE_SCOPE
     assert any("unknown tags block" in note for note in notes2)
+
+
+def test_unknown_tag_strict_notes_are_sorted():
+    file, status, notes = intake(
+        CommitmentFile(
+            description="",
+            tags=frozenset({"zeta", "alpha", 3}),  # type: ignore[set-item]
+        ),
+        allow_unknown_tags=False,
+    )
+    assert file is None
+    assert status is FileStatus.OUTSIDE_SCOPE
+    assert notes == tuple(sorted(notes))
+    assert any("description is blank" in note for note in notes)
+    assert any("unknown tags block this read: alpha, zeta" in note for note in notes)
 
 
 class _UnreadableSignal:

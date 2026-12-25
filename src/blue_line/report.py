@@ -12,7 +12,13 @@ from .evaluator import read_with_surfaces
 from .json_adapter import DeclarationShapeError, declaration_from_json
 from .records import Commitment, SignalSurfaces, StewardshipReading
 from .registry import BLUE_COMMITMENTS
-from .serialization import canonical_input, canonical_reading, content_digest, context_digest, replay_digest
+from .serialization import (
+    canonical_input,
+    canonical_reading,
+    content_digest,
+    context_digest,
+    replay_digest,
+)
 from .version import __version__
 
 REPORT_SCHEMA = "blue_line.report/1.0"
@@ -21,10 +27,14 @@ REPORT_SCHEMA = "blue_line.report/1.0"
 class ReportReplayError(ValueError):
     def __init__(self, field: str) -> None:
         self.field = field
-        super().__init__(f"{field}: report is incomplete, incompatible, or differs from replay")
+        super().__init__(
+            f"{field}: report is incomplete, incompatible, or differs from replay"
+        )
 
 
-def build_report(reading: StewardshipReading, surfaces: tuple[SignalSurfaces, ...]) -> dict[str, object]:
+def build_report(
+    reading: StewardshipReading, surfaces: tuple[SignalSurfaces, ...]
+) -> dict[str, object]:
     """Store staged input and policy beside a named legacy projection."""
     if reading.context is None or reading.normalized_input is None:
         raise ReportReplayError("reading")
@@ -38,13 +48,21 @@ def build_report(reading: StewardshipReading, surfaces: tuple[SignalSurfaces, ..
         "projection_digest": content_digest(canonical_reading(reading)),
         "replay_digest": replay_digest(reading),
         "review_notes": list(reading.review_notes),
-        "surfaces": [{"commitment_id": s.commitment_id, "present": list(s.present),
-                      "missing": list(s.missing), "stale": list(s.stale)} for s in surfaces],
+        "surfaces": [
+            {
+                "commitment_id": s.commitment_id,
+                "present": list(s.present),
+                "missing": list(s.missing),
+                "stale": list(s.stale),
+            }
+            for s in surfaces
+        ],
     }
 
 
-def replay_report(payload: object, *, commitments: tuple[Commitment, ...] = BLUE_COMMITMENTS
-                  ) -> tuple[StewardshipReading, tuple[SignalSurfaces, ...]]:
+def replay_report(
+    payload: object, *, commitments: tuple[Commitment, ...] = BLUE_COMMITMENTS
+) -> tuple[StewardshipReading, tuple[SignalSurfaces, ...]]:
     """Re-evaluate normalized input; retain the original intake transcript."""
     if not isinstance(payload, dict) or payload.get("schema_version") != REPORT_SCHEMA:
         raise ReportReplayError("schema_version")
@@ -52,20 +70,34 @@ def replay_report(payload: object, *, commitments: tuple[Commitment, ...] = BLUE
     projection = payload.get("projection")
     if not isinstance(context, dict) or not isinstance(projection, dict):
         raise ReportReplayError("context/projection")
-    if context.get("evaluator_version") != __version__ or payload.get("registry_version") != __version__:
+    if (
+        context.get("evaluator_version") != __version__
+        or payload.get("registry_version") != __version__
+    ):
         raise ReportReplayError("evaluator_version")
     window = context.get("max_signal_age_days")
     unknown = context.get("allow_unknown_tags")
     review_date = context.get("read_as_of")
     notes = projection.get("intake_notes")
-    if (not isinstance(window, int) or isinstance(window, bool) or window < 0
-        or not isinstance(unknown, bool) or not isinstance(review_date, str)
-        or not isinstance(notes, list) or any(not isinstance(n, str) for n in notes)):
+    if (
+        not isinstance(window, int)
+        or isinstance(window, bool)
+        or window < 0
+        or not isinstance(unknown, bool)
+        or not isinstance(review_date, str)
+        or not isinstance(notes, list)
+        or any(not isinstance(n, str) for n in notes)
+    ):
         raise ReportReplayError("policy/intake_notes")
     try:
         file = declaration_from_json(payload.get("input"))
-        reading, surfaces = read_with_surfaces(file, commitments=commitments, as_of=review_date,
-            max_signal_age_days=window, allow_unknown_tags=unknown)
+        reading, surfaces = read_with_surfaces(
+            file,
+            commitments=commitments,
+            as_of=review_date,
+            max_signal_age_days=window,
+            allow_unknown_tags=unknown,
+        )
     except (DeclarationShapeError, ValueError) as error:
         raise ReportReplayError("input/context") from error
     reading = replace(reading, intake_notes=tuple(notes))
@@ -74,15 +106,20 @@ def replay_report(payload: object, *, commitments: tuple[Commitment, ...] = BLUE
     return reading, surfaces
 
 
-def stewardship_worklist(reading: StewardshipReading, surfaces: tuple[SignalSurfaces, ...]
-                         ) -> tuple[dict[str, object], ...]:
+def stewardship_worklist(
+    reading: StewardshipReading, surfaces: tuple[SignalSurfaces, ...]
+) -> tuple[dict[str, object], ...]:
     """Project missing declarations, with optional file-level declared metadata."""
     file = reading.normalized_input
-    return tuple({
-        "commitment_id": surface.commitment_id,
-        "signal": signal,
-        "declaration_status": "stale" if signal in surface.stale else "missing",
-        "declared_owner": file.declared_owner if file else None,
-        "declared_next_review": file.declared_next_review if file else None,
-        "source_reference": file.source_reference if file else None,
-    } for surface in sorted(surfaces, key=lambda s: s.commitment_id) for signal in sorted(surface.missing))
+    return tuple(
+        {
+            "commitment_id": surface.commitment_id,
+            "signal": signal,
+            "declaration_status": "stale" if signal in surface.stale else "missing",
+            "declared_owner": file.declared_owner if file else None,
+            "declared_next_review": file.declared_next_review if file else None,
+            "source_reference": file.source_reference if file else None,
+        }
+        for surface in sorted(surfaces, key=lambda s: s.commitment_id)
+        for signal in sorted(surface.missing)
+    )

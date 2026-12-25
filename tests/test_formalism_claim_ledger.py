@@ -15,6 +15,12 @@ def _load() -> dict:
     return json.loads(LEDGER.read_text(encoding="utf-8"))
 
 
+def test_committed_ledger_matches_live_build():
+    from blue_line.ledger import build_formalism_ledger
+
+    assert _load() == build_formalism_ledger()
+
+
 def test_ledger_schema_and_digest():
     data = _load()
     body = {k: v for k, v in data.items() if k != "ledger_digest"}

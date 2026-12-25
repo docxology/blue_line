@@ -8,10 +8,10 @@ from blue_line.publication import build_manuscript_bundle
 def test_bundle_retains_referenced_local_assets_and_bytes(tmp_path):
     members = {
         "output/web/index.html": b'<script src="assets/source-web-fonts.js"></script><link href="favicon.ico">',
-        "output/web/assets/source-web-fonts.js": b'font loader',
-        "output/web/favicon.ico": b'icon bytes',
-        "output/figures/figure.png": b'figure bytes',
-        "output/pdf/blue_line_combined.pdf": b'PDF bytes',
+        "output/web/assets/source-web-fonts.js": b"font loader",
+        "output/web/favicon.ico": b"icon bytes",
+        "output/figures/figure.png": b"figure bytes",
+        "output/pdf/blue_line_combined.pdf": b"PDF bytes",
     }
     for name, data in members.items():
         path = tmp_path / name

@@ -109,7 +109,9 @@ def intake(
         return (
             None,
             FileStatus.OUTSIDE_SCOPE,
-            tuple(notes) + (f"unknown tags block this read: {', '.join(unknown)}",),
+            tuple(
+                sorted((*notes, f"unknown tags block this read: {', '.join(unknown)}"))
+            ),
         )
     for tag in unknown:
         notes.append(f"unknown tag '{tag}' was set aside and matched nothing")
@@ -141,7 +143,9 @@ def intake(
             description=description,
             tags=tags & COMMITMENT_TAG_VOCABULARY,
             evidence=evidence,
-            dated_evidence=tuple(sorted(dated, key=lambda s: (s.label, s.noted_on or ""))),
+            dated_evidence=tuple(
+                sorted(dated, key=lambda s: (s.label, s.noted_on or ""))
+            ),
             declared_owner=metadata["declared_owner"],
             declared_next_review=metadata["declared_next_review"],
             source_reference=metadata["source_reference"],

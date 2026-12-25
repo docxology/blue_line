@@ -10,6 +10,7 @@ Debian/Ubuntu, `brew install librsvg` on macOS) so that it is on `PATH`.
 uv sync --locked
 uv run --locked pytest tests/ --cov=src --cov-report=term
 uv run --locked ruff check src tests scripts
+uv run --locked ruff format --check src tests scripts
 ```
 
 ## Layout rules
@@ -46,7 +47,8 @@ cleared for its public release.
 ## Release process
 
 See [publication.md](publication.md) for the complete release procedure.
-The suite, coverage floor, ruff, `uvx --from basedpyright basedpyright src/blue_line --level error`,
+The suite, coverage floor, ruff lint and format checks,
+`uvx --from basedpyright==1.40.2 basedpyright src/blue_line --level error`,
 figure/registry/ledger/example regeneration and publication consistency check
 are release gates. Runtime remains pure standard library; the type checker
 runs as an isolated tool, not a project dependency.

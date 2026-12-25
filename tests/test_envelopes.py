@@ -97,7 +97,9 @@ def test_envelope_matches_reading_gate():
     assert not blue_line.envelope_matches_reading(blocked)
 
 
-@pytest.mark.parametrize("case", ["subject", "blocked", "registry", "date", "digest", "version", "refs"])
+@pytest.mark.parametrize(
+    "case", ["subject", "blocked", "registry", "date", "digest", "version", "refs"]
+)
 def test_builder_enforces_eligibility_and_identity(case):
     reading = read_file(_worked_file(), as_of="2026-08-01")
     subject = "subject"
@@ -120,8 +122,16 @@ def test_builder_enforces_eligibility_and_identity(case):
         blue_line.build_envelope(reading, subject_id=subject, source_snapshot_refs=refs)
 
 
-@pytest.mark.parametrize("changes", [{"max_signal_age_days": -1}, {"max_signal_age_days": True},
-    {"max_signal_age_days": None}, {"allow_unknown_tags": None}, {"allow_unknown_tags": 1}])
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"max_signal_age_days": -1},
+        {"max_signal_age_days": True},
+        {"max_signal_age_days": None},
+        {"allow_unknown_tags": None},
+        {"allow_unknown_tags": 1},
+    ],
+)
 def test_builder_and_helper_reject_invalid_context_policy(changes):
     reading = read_file(_worked_file(), as_of="2026-08-01")
     reading = replace(reading, context=replace(reading.context, **changes))
@@ -195,5 +205,3 @@ def test_envelopes_match_live_computation():
             source_snapshot_refs=tuple(data["source_snapshot_refs"]),
         )
         assert env == data, name
-
-

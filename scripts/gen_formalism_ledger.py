@@ -12,10 +12,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from blue_line.cli import reject_arguments  # noqa: E402
 from blue_line.ledger import write_formalism_ledger  # noqa: E402
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    rejected = reject_arguments("gen_formalism_ledger.py", argv)
+    if rejected is not None:
+        return rejected
     out = write_formalism_ledger(Path(__file__).resolve().parents[1])
     print(f"wrote {out}")
     return 0

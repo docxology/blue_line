@@ -18,6 +18,16 @@ from .json_adapter import DeclarationShapeError, declaration_from_json
 from .report import build_report, stewardship_worklist
 
 
+def reject_arguments(script: str, argv: list[str] | None = None) -> int | None:
+    """Return exit code 2 when a zero-argument script receives arguments."""
+
+    args = list(sys.argv[1:] if argv is None else argv)
+    if not args:
+        return None
+    print(f"usage: {script} (takes no arguments)", file=sys.stderr)
+    return 2
+
+
 def read_file_main(argv: list[str] | None = None) -> int:
     """Read one declared commitment file described as JSON on argv.
 
