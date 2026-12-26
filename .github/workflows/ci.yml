@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install locked environment
+        run: uv sync --locked --no-progress --python ${{ matrix.python-version }}
+
       - name: Lint
         run: uv run --locked --no-progress --python ${{ matrix.python-version }} ruff check src tests scripts
 
@@ -32,7 +35,18 @@ jobs:
         run: uv run --locked --no-progress --python ${{ matrix.python-version }} ruff format --check src tests scripts
 
       - name: Type check
-        run: uvx --from basedpyright==1.40.2 basedpyright src/blue_line --level error
+        # basedpyright exits 1 when advisory warnings exist even with
+        # --level error; gate on zero errors while surfacing the summary.
+        run: |
+          log=$(mktemp)
+          set +e
+          uvx --from basedpyright==1.40.2 basedpyright src/blue_line --level error 2>&1 | tee "$log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if ! grep -qE "0 errors, [0-9]+ warnings" "$log"; then
+            echo "basedpyright reported errors (exit $status)" >&2
+            exit 1
+          fi
 
       - name: Test
         run: uv run --locked --no-progress --python ${{ matrix.python-version }} pytest -q --cov=src --cov-report=term

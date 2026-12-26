@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 ## 0.3.2 — 2026-11-09
 
 - Set aside dated care records whose label or date attributes raise ordinary exceptions, with a fixed safe intake note; continue scoring valid siblings without treating unreadable dates as undated evidence. Process-control exceptions still propagate.

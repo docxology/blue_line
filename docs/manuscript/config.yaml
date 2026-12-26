@@ -35,3 +35,14 @@ metadata:
   status: "living document — versioned and revisable"
   geometry: "left=0.33in,right=0.33in,top=0.55in,bottom=0.55in"
   language: "en-US"
+
+files:
+  - resolved/00_abstract.md
+  - resolved/01_introduction.md
+  - resolved/02_method.md
+  - resolved/03_practices.md
+  - resolved/03b_formalism.md
+  - resolved/04_examples.md
+  - resolved/05_limits.md
+  - resolved/06_conclusion.md
+  - resolved/99_references.md
