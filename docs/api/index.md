@@ -29,7 +29,7 @@ Package version: `0.3.2` · public exports: `38`
 | `SignalSurfaces` | `blue_line.records` | `class` | One commitment's care and neglect, co-present and typed. |
 | `StewardshipReading` | `blue_line.records` | `class` | A complete reading, including the commitments that applied. |
 | `StewardshipStatus` | `blue_line.enums` | `class` | Outcome for a single commitment that applies to a declared file. |
-| `__version__` | `blue_line.version` | `constant`: `'0.3.2'` |  |
+| `__version__` | `blue_line` | `constant`: `'0.3.2'` |  |
 | `build_all` | `blue_line.figures` | `function`: `build_all(output_dir: Path) -> dict[str, str]` | Build every spec'd figure into ``output_dir``. |
 | `build_envelope` | `blue_line.envelope` | `function`: `build_envelope(reading: StewardshipReading, *, subject_id: str, source_snapshot_refs: tuple[str, ...] = ()) -> dict[str, object]` | Return the witness-register envelope fields for one reading. |
 | `build_report` | `blue_line.report` | `function`: `build_report(reading: StewardshipReading, surfaces: tuple[SignalSurfaces, ...]) -> dict[str, object]` | Store staged input and policy beside a named legacy projection. |
