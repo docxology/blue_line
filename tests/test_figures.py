@@ -93,22 +93,54 @@ def test_png_build_records_renderer_and_content_provenance(tmp_output):
     assert receipt["platform"]
 
 
+def _configured_manuscript_files(config: str) -> list[str]:
+    lines = config.splitlines()
+    start = lines.index("files:") + 1
+    files: list[str] = []
+    for line in lines[start:]:
+        if line and not line.startswith((" ", "\t")):
+            break
+        stripped = line.strip()
+        if stripped.startswith("- "):
+            files.append(stripped[2:].strip())
+    return files
+
+
+def _figure_links(text: str) -> list[tuple[str, str]]:
+    return re.findall(r"!\[[^\]]*\]\(([^)]+)\)\{#([a-z0-9:-]+)\}", text)
+
+
 def test_manuscript_embeds_figures_and_configures_cover():
-    manuscript = "\n".join(
-        path.read_text(encoding="utf-8")
-        for path in sorted((REPO / "docs" / "manuscript").glob("*.md"))
-    )
-    config = (REPO / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    manuscript_dir = REPO / "docs" / "manuscript"
+    config = (manuscript_dir / "config.yaml").read_text(encoding="utf-8")
+    listed = _configured_manuscript_files(config)
+    assert listed, "config.yaml must list manuscript files"
+    figures_dir = (REPO / "output" / "figures").resolve()
+    targets = {
+        spec.label: (figures_dir / f"{spec.figure_id}.png").resolve()
+        for spec in FIGURE_SPECS
+    }
     cover = next(spec for spec in FIGURE_SPECS if spec.figure_id == "blue_line_cover")
-    assert f'image: "../../output/figures/{cover.figure_id}.png"' in config
-    for spec in FIGURE_SPECS:
-        if spec.figure_id == cover.figure_id:
-            continue
-        embed = (
-            rf"\.\./\.\./output/figures/{spec.figure_id}\.png\)"
-            rf"\{{#{re.escape(spec.label)}\}}"
-        )
-        assert re.search(embed, manuscript), spec.figure_id
+    cover_target = Path(
+        os.path.relpath(targets[cover.label], manuscript_dir)
+    ).as_posix()
+    assert f'image: "{cover_target}"' in config
+
+    seen_labels: set[str] = set()
+    root_templates = sorted(manuscript_dir.glob("*.md"))
+    for path in [*root_templates, *(manuscript_dir / rel for rel in listed)]:
+        assert path.is_file(), path
+        text = path.read_text(encoding="utf-8")
+        if path.parent == manuscript_dir / "resolved":
+            assert not re.search(r"\{\{[^{}]+\}\}|<<[A-Z][A-Z0-9_]+>>", text), path
+        for target, label in _figure_links(text):
+            assert label in targets, f"undeclared figure label {label} in {path}"
+            assert (path.parent / target).resolve() == targets[label], (
+                f"{path}: {target} does not resolve to the declared figure target"
+            )
+            if path in [manuscript_dir / rel for rel in listed]:
+                seen_labels.add(label)
+    assert seen_labels == set(targets) - {cover.label}
 
 
 def test_rasterized_figure_registry_points_at_rendered_file(tmp_output):

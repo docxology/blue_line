@@ -50,11 +50,11 @@ The shared envelope retains its field set and coverage projection reference;
 only applicable readings with complete identity are eligible for construction.
 Subject-bound envelope identity is separate from report-content identity.
 
-![Registry commitments grouped by kind with required declaration labels.](../../output/figures/blue_registry_map.png){#fig:blue-registry-map}
+![Registry commitments grouped by kind with required declaration labels.](../../../output/figures/blue_registry_map.png){#fig:blue-registry-map}
 
-![Declared signal coverage resolves to the unchanged verdict vocabulary.](../../output/figures/blue_verdict_paths.png){#fig:blue-verdict-paths}
+![Declared signal coverage resolves to the unchanged verdict vocabulary.](../../../output/figures/blue_verdict_paths.png){#fig:blue-verdict-paths}
 
-![Freshness policy with renewal precedence and separate future-date diagnostics; the date is a historical example.](../../output/figures/blue_freshness_window.png){#fig:blue-freshness-window}
+![Freshness policy with renewal precedence and separate future-date diagnostics; the date is a historical example.](../../../output/figures/blue_freshness_window.png){#fig:blue-freshness-window}
 
 ## Fail-closed semantics
 

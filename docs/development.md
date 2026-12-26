@@ -49,9 +49,10 @@ cleared for its public release.
 See [publication.md](publication.md) for the complete release procedure.
 The suite, coverage floor, ruff lint and format checks,
 `uvx --from basedpyright==1.40.2 basedpyright src/blue_line --level error`,
-figure/registry/ledger/example regeneration and publication consistency check
-are release gates. Runtime remains pure standard library; the type checker
-runs as an isolated tool, not a project dependency.
+`scripts/build_api_docs.py --check`, figure/registry/ledger/example
+regeneration and publication consistency check are release gates. Runtime
+remains pure standard library; the type checker runs as an isolated tool, not a
+project dependency.
 
 Generic programming-skill library defaults are adapted to this repository's
 standard-library runtime and fixed development dependency contract. Existing

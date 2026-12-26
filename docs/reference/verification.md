@@ -17,9 +17,12 @@ sets the test paths, verbose output and the coverage floor.
 - The thin scripts have subprocess coverage against real data, including
   argument rejection and render-input failure paths.
   [Subprocess tests](../../tests/test_scripts_cli.py)
+- The generated API reference is checked by `tests/test_api_docs.py` and
+  `scripts/build_api_docs.py --check`; local documentation links and index
+  completeness are checked by `tests/test_docs_links.py`.
 
 Coverage of `src` is enforced at the floor in `[tool.coverage.report]`.
-The [CI workflow](../../.github/workflows/ci.yml) runs lint, format check, the
-pinned type gate and the coverage-enforced suite on Python 3.11 and 3.15 for
-every pull request, and `main` branch protection requires those checks before
-merging.
+The [CI workflow](../../.github/workflows/ci.yml) runs lint, format check, API
+docs freshness, the pinned type gate and the coverage-enforced suite on Python
+3.11 and 3.15 for every pull request, and `main` branch protection requires
+those checks before merging.

@@ -60,6 +60,16 @@ def build_formalism_ledger() -> dict[str, object]:
     return payload
 
 
+def check_formalism_ledger(repo: Path) -> bool:
+    """Return True when the committed ledger matches the live derivation."""
+
+    out = Path(repo) / "data" / "formalism_claim_ledger.json"
+    if not out.is_file():
+        return False
+    expected = json.dumps(build_formalism_ledger(), indent=2, sort_keys=True) + "\n"
+    return out.read_text(encoding="utf-8") == expected
+
+
 def write_formalism_ledger(repo: Path) -> Path:
     """Build the ledger and write it to ``repo/data/formalism_claim_ledger.json``.
 

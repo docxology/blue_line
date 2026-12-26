@@ -13,14 +13,26 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from blue_line.cli import reject_arguments  # noqa: E402
-from blue_line.ledger import write_formalism_ledger  # noqa: E402
+from blue_line.ledger import check_formalism_ledger, write_formalism_ledger  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
-    rejected = reject_arguments("gen_formalism_ledger.py", argv)
+    args = list(sys.argv[1:] if argv is None else argv)
+    root = Path(__file__).resolve().parents[1]
+    if args == ["--check"]:
+        if check_formalism_ledger(root):
+            print("data/formalism_claim_ledger.json is current")
+            return 0
+        print(
+            "data/formalism_claim_ledger.json is stale; "
+            "run scripts/gen_formalism_ledger.py",
+            file=sys.stderr,
+        )
+        return 1
+    rejected = reject_arguments("gen_formalism_ledger.py", args)
     if rejected is not None:
         return rejected
-    out = write_formalism_ledger(Path(__file__).resolve().parents[1])
+    out = write_formalism_ledger(root)
     print(f"wrote {out}")
     return 0
 

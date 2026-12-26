@@ -5,9 +5,13 @@
 For source edition **0.3.2**, cite the [verified Zenodo source ZIP](https://doi.org/10.5281/zenodo.24124418).
 The deposit contains `docxology/blue_line-v0.3.2.zip`. Every file matches
 the [v0.3.2 Git tag](https://github.com/docxology/blue_line/tree/v0.3.2).
-Cite a later checkout by repository and exact revision. A source declaration,
-GitHub Release, source archive, and rendered manuscript each have their own
-publication and qualification evidence.
+The verified ZIP and DOI identify the `v0.3.2` tag and release, not the current
+development tree: the current checkout postdates that tag, so later checkouts
+(including the current development tree) must be cited by repository and exact
+revision until a new version is released. Do not relabel a later checkout as
+the archived v0.3.2 source. A source declaration, GitHub Release, source
+archive, and rendered manuscript each have their own publication and
+qualification evidence.
 
 The [v0.3.1 archive](https://doi.org/10.5281/zenodo.24069451) is a separate
 source ZIP. The [v0.1.0 working paper](https://doi.org/10.5281/zenodo.22833490),
