@@ -1,4 +1,4 @@
-# Documentation index — compliance-blue_line
+# Documentation index — blue_line
 
 | Document | Purpose |
 | --- | --- |

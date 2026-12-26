@@ -1,4 +1,4 @@
-# API index — compliance-blue_line
+# API index — blue_line
 
 Generated-by-hand starting point; refine with the repository's real public API.
 

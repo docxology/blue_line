@@ -1,4 +1,4 @@
-# Verification — compliance-blue_line
+# Verification — blue_line
 
 Run these checks from a clean checkout:
 
