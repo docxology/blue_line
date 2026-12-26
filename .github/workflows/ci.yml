@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install locked environment
+        run: uv sync --locked --no-progress --python ${{ matrix.python-version }}
+
       - name: Lint
         run: uv run --locked --no-progress --python ${{ matrix.python-version }} ruff check src tests scripts
 
