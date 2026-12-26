@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite source version 0.3.2 through its verified source archive DOI 10.5281/zenodo.24124418. The references identify historical editions, not a standalone manuscript."
+message: "Cite source version 0.3.2 through its verified source archive DOI 10.5281/zenodo.24124418, which identifies the v0.3.2 tag and release. Later checkouts, including the current development tree, must be cited by repository and exact commit until a new version is released. The references identify historical editions, not a standalone manuscript."
 title: blue_line
 type: software
 authors:

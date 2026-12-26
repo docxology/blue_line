@@ -4,6 +4,13 @@ Blue Line exposes a standard-library Python package and a local command-line
 reader for declared stewardship commitments. Review the
 [claim boundaries](../claim_boundaries.md) before interpreting a result.
 
+The complete generated reference — every public export with its defining
+module and signature, every runtime module, and the script/CLI entry points — is
+in the [API reference index](index.md). It is generated from the package source
+with the standard-library AST by
+[`scripts/build_api_docs.py`](../../scripts/build_api_docs.py)
+(`--write` / `--check`); do not edit it by hand.
+
 ## Public Python package
 
 The export list in [`blue_line.__all__`](../../src/blue_line/__init__.py) defines
@@ -22,12 +29,12 @@ contract.
 - The [declaration reader](../usage.md) covers the JSON input, review date,
   output, and exit behavior of `scripts/read_file_cli.py`.
 - The [command inventory](../reference/commands.md) names the entry points that
-  build figures, check the registry, derive ledgers, generate examples, prepare
-  manuscripts, and package release artifacts.
+  build figures, check the registry, derive ledgers, generate examples, build
+  or verify API docs, prepare manuscripts, and package release artifacts.
 - The [runtime module map](../reference/modules.md) locates internal intake,
   validation, serialization, and publication implementations. The
   [data inventory](../reference/data.md) tracks committed and generated inputs.
 - The [verification guide](../reference/verification.md) maps the tests to the
   package behavior and native subprocess boundaries.
 
-[Documentation index](../README.md)
+[Documentation index](../README.md) · [Complete API reference](index.md)

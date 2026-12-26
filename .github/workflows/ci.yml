@@ -34,6 +34,9 @@ jobs:
       - name: Format check
         run: uv run --locked --no-progress --python ${{ matrix.python-version }} ruff format --check src tests scripts
 
+      - name: API docs freshness
+        run: uv run --locked --no-progress --python ${{ matrix.python-version }} python scripts/build_api_docs.py --check
+
       - name: Type check
         # basedpyright exits 1 when advisory warnings exist even with
         # --level error; gate on zero errors while surfacing the summary.

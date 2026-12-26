@@ -150,9 +150,35 @@ def test_gen_ledger_script(tmp_path: Path):
         timeout=120,
     )
     assert result.returncode == 0, result.stderr
-    assert json.loads(
-        (sandbox / "data" / "formalism_claim_ledger.json").read_text()
-    ) == (build_formalism_ledger())
+    ledger = sandbox / "data" / "formalism_claim_ledger.json"
+    assert json.loads(ledger.read_text()) == (build_formalism_ledger())
+    checked = subprocess.run(
+        [PY, str(sandbox / "scripts" / "gen_formalism_ledger.py"), "--check"],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert checked.returncode == 0, checked.stdout + checked.stderr
+    assert "current" in checked.stdout
+    ledger.write_text("{}", encoding="utf-8")
+    stale = subprocess.run(
+        [PY, str(sandbox / "scripts" / "gen_formalism_ledger.py"), "--check"],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert stale.returncode == 1
+    assert "stale" in stale.stderr
+
+
+def test_build_api_docs_script_check_and_rejection():
+    checked = _run("build_api_docs.py", "--check")
+    assert checked.returncode == 0, checked.stdout + checked.stderr
+    assert "current" in checked.stdout
+    bad = _run("build_api_docs.py", "--unexpected")
+    assert bad.returncode == 2
+    assert "usage:" in bad.stderr
+    assert not bad.stdout
 
 
 def test_gen_examples_script(tmp_path: Path):
