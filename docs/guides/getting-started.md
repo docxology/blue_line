@@ -1,6 +1,6 @@
 # Getting started
 
-Blue Line v0.3.2 by Daniel Ari Friedman. Verified v0.3.2 source archive · Publication and citation guide
+Blue Line v2026.12.29 by Daniel Ari Friedman. Verified v0.3.2 source archive · Publication and citation guide
 
 ## Run the local checks
 

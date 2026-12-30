@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blue_line"
-version = "0.3.2"
+version = "2026.12.29"
 description = "A stewardship instrument for maintained commitments: systems, obligations, and relationships to past work"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

@@ -4,8 +4,8 @@ paper:
   cover:
     image: "../../output/figures/blue_line_cover.png"
     alt: "Symbolic blue strokes along parallel tracks illustrate the care of ongoing commitments."
-  version: "0.3.2"
-  date: "2026-11-09"
+  version: "2026.12.29"
+  date: "2026-12-29"
 authors:
   - name: "Daniel Ari Friedman"
     orcid: "0000-0001-6232-9096"
@@ -13,6 +13,7 @@ authors:
     affiliation: "Active Inference Institute"
     corresponding: true
 publication:
+  release_status: "unreleased"
   archived_version: "0.3.2"
   archived_version_doi: "10.5281/zenodo.24124418"
   doi_status: "10.5281/zenodo.24124418 identifies the v0.3.2 source ZIP"

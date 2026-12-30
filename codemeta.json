@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "blue_line",
   "description": "A stewardship instrument for maintained commitments: systems, obligations, and relationships to past work. Reads a declared file of commitments against a versioned registry and returns a fail-closed declaration-coverage verdict. Never a warranty, SLA, or proof of maintenance.",
-  "version": "0.3.2",
+  "version": "2026.12.29",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/blue_line",
   "author": [
@@ -14,5 +14,5 @@
       "orcid": "https://orcid.org/0000-0001-6232-9096"
     }
   ],
-  "datePublished": "2026-11-09"
+  "dateModified": "2026-12-29"
 }

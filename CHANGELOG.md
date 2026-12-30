@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [2026.12.29] (planned)
+
+- Use calendar versions for new development. Cite this source by its exact
+  Git revision and keep published editions under their original identifiers.
+
 ## 0.3.2 — 2026-11-09
 
 - Set aside dated care records whose label or date attributes raise ordinary exceptions, with a fixed safe intake note; continue scoring valid siblings without treating unreadable dates as undated evidence. Process-control exceptions still propagate.

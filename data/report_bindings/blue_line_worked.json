@@ -1,7 +1,7 @@
 {
-  "envelope_digest": "dbc1a7b4920c7db1a2ea685e314f87b2e4efb044ace1479cdf0a0fcd541f1475",
+  "envelope_digest": "d9f16b2361eebb1c22b7b3f3a9583d114f083c6b79413decf5e30089e7eb0e11",
   "projection_digest": "da92cd9e53ff0b77f17ef5c32e3cf26c768a82f7f0e3a098abadf5c77ffeb709",
-  "replay_digest": "f916987e73d0562ae889299602945ccc2f2be7cdccdb4f636e1aa924af9e1b70",
+  "replay_digest": "c3be56d0348518057ede0f103ae4fd54a15fd04979cad8f377e5e2c3c571ff9f",
   "report_path": "data/reports/blue_line_worked.json",
   "schema_version": "blue_line.report-binding/1.0"
 }

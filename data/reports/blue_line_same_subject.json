@@ -1,13 +1,13 @@
 {
   "context": {
     "allow_unknown_tags": true,
-    "evaluator_version": "0.3.2",
+    "evaluator_version": "2026.12.29",
     "input_digest": "02fe383f49c1cd3318c2fad79fcd0679fca3130d73825c08323da9d3f45274fe",
     "max_signal_age_days": 180,
     "read_as_of": "2026-08-01",
     "schema_version": "blue_line.evaluation-context/1.0"
   },
-  "context_digest": "33e2ca8af5043e61a7ddc2ab03c95bbc49264c8b5470e41ed9248263ef09853b",
+  "context_digest": "450f12d88e3fc1dc06cfec29fccf0b918a89e9d94bb0b48d2d5d5c5923fdecb9",
   "input": {
     "dated_evidence": [],
     "declared_next_review": null,
@@ -95,8 +95,8 @@
     "status": "MAINTAINED"
   },
   "projection_digest": "be0cd654cd922550f2079b9c746487ad0000bae871535a653c7f63334d8bf86e",
-  "registry_version": "0.3.2",
-  "replay_digest": "8e90e935f269750e170e6093b039ea4d0a5ca837ef837b61f978807963bd0973",
+  "registry_version": "2026.12.29",
+  "replay_digest": "7cce350c0222034e34c20753a5a2475126b755a26bd2f4003896e8b2200589fc",
   "review_notes": [],
   "schema_version": "blue_line.report/1.0",
   "surfaces": [
