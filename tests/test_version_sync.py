@@ -41,13 +41,18 @@ def test_license_metadata_and_text_agree():
 def test_codemeta_matches_repository_and_release_metadata():
     codemeta = json.loads((REPO / "codemeta.json").read_text(encoding="utf-8"))
     citation = (REPO / "CITATION.cff").read_text(encoding="utf-8")
-    released = re.search(r'^date-released: "([^"]+)"', citation, re.MULTILINE)
-    assert released is not None
+    current, archives = citation.split("\nreferences:\n", 1)
+    assert not re.search(r"^(doi|date-released):", current, re.MULTILINE)
+    archive = archives.split("  - type: software")[1]
+    assert '    date-released: "2026-11-09"' in archive
+    assert '    version: "0.3.2"' in archive
+    assert '    doi: "10.5281/zenodo.24124418"' in archive
     assert codemeta["name"] == "blue_line"
     assert codemeta["version"] == blue_line.__version__
     assert codemeta["codeRepository"] == "https://github.com/docxology/blue_line"
     assert codemeta["license"] == "https://spdx.org/licenses/Apache-2.0"
-    assert codemeta["datePublished"] == released.group(1)
+    assert "datePublished" not in codemeta
+    assert codemeta["dateModified"] == blue_line.__version__[:10].replace(".", "-")
     assert "dateCreated" not in codemeta
     assert "Publication and citation guide" not in codemeta["description"]
     assert "Verified" not in codemeta["description"]

@@ -12,7 +12,7 @@
   ],
   "license": "apache-2.0",
   "access_right": "open",
-  "version": "0.3.2",
+  "version": "2026.12.29",
   "keywords": [
     "stewardship",
     "maintenance",
@@ -56,5 +56,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "Source metadata for version 0.3.2; a source declaration is not a release or deposit receipt. Verified source archive: 0.3.2 / 10.5281/zenodo.24124418, identifying the v0.3.2 source ZIP only, not a standalone manuscript. Historical source archive: 0.3.1 / 10.5281/zenodo.24069451, identifying that SOURCE ZIP only, not a standalone manuscript or this source edition. Historical v0.1.0 working paper: 10.5281/zenodo.22833490, containing blue_line_combined.pdf only. Cite a later checkout by repository and exact revision. The November 8, 2026 public-hook authorization is historical; future publication requires current owner authority and actual archive verification. Manual reserve-first remains an alternative, not a universal prerequisite. Consult the Line Set declaration for access-aware family orientation; Witness remains separate. Copper allocation and Iron recovery do not establish consent or permission."
+  "notes": "Development version 2026.12.29 awaits release. Verified source archive: 0.3.2 / 10.5281/zenodo.24124418, identifying the v0.3.2 source ZIP only, not a standalone manuscript. Historical source archive: 0.3.1 / 10.5281/zenodo.24069451, identifying that SOURCE ZIP only, not a standalone manuscript or this source edition. Historical v0.1.0 working paper: 10.5281/zenodo.22833490, containing blue_line_combined.pdf only. Cite a later checkout by repository and exact revision. The November 8, 2026 public-hook authorization is historical; future publication requires current owner authority and actual archive verification. Manual reserve-first remains an alternative, not a universal prerequisite. Consult the Line Set declaration for access-aware family orientation; Witness remains separate. Copper allocation and Iron recovery do not establish consent or permission."
 }

@@ -1,13 +1,12 @@
 cff-version: 1.2.0
-message: "Cite source version 0.3.2 through its verified source archive DOI 10.5281/zenodo.24124418, which identifies the v0.3.2 tag and release. Later checkouts, including the current development tree, must be cited by repository and exact commit until a new version is released. The references identify historical editions, not a standalone manuscript."
+message: "Cite development version 2026.12.29 by repository and exact commit. DOI 10.5281/zenodo.24124418 identifies the verified v0.3.2 source archive."
 title: blue_line
 type: software
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
     orcid: https://orcid.org/0000-0001-6232-9096
-version: 0.3.2
-date-released: "2026-11-09"
+version: 2026.12.29
 abstract: >-
   A stewardship instrument for maintained commitments: systems, obligations,
   and relationships to past work. Reads a declared file of commitments
@@ -16,10 +15,18 @@ abstract: >-
 identifiers:
   - type: url
     value: "https://github.com/docxology/blue_line"
-doi: "10.5281/zenodo.24124418"
 license: Apache-2.0
 repository-code: "https://github.com/docxology/blue_line"
 references:
+  - type: software
+    title: blue_line
+    version: "0.3.2"
+    date-released: "2026-11-09"
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+    doi: "10.5281/zenodo.24124418"
+    notes: "Verified source ZIP for the v0.3.2 release."
   - type: software
     title: blue_line
     authors:

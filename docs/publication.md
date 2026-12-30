@@ -17,10 +17,11 @@ The [v0.3.1 archive](https://doi.org/10.5281/zenodo.24069451) is a separate
 source ZIP. The [v0.1.0 working paper](https://doi.org/10.5281/zenodo.22833490),
 published September 18, 2026, contains one file, `blue_line_combined.pdf`.
 
-Choose a semver greater than all current declarations and remote tags. Behavior
-changes require at least a minor increment. Synchronize package, pyproject/lock,
-CITATION, Zenodo metadata, manuscript configuration and the manuscript's self
-reference. Historical release packets, schema versions and references to another
+For development version 2026.12.29, cite the repository and exact commit.
+Use the calendar date for each new development version and a numeric suffix
+for a second revision on the same day. Synchronize the package, manifest,
+lockfile, citation and manuscript configuration. The manuscript bibliography
+continues to cite the archived source. Historical release packets, schema versions and references to another
 instrument's version retain their original identities.
 
 Regenerate ledger/manuscript variables, examples/reports and figures; run the full

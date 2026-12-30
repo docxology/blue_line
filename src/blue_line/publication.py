@@ -16,7 +16,6 @@ def publication_checks(repo: Path) -> tuple[tuple[str, bool, str], ...]:
         ("pyproject.toml", r'^version = "([^"]+)"$'),
         ("CITATION.cff", r"^version: (\S+)$"),
         ("docs/manuscript/config.yaml", r'^  version: "([^"]+)"$'),
-        ("docs/manuscript/references.bib", r"note = \{Version ([^; }]+)"),
     ):
         text = (repo / filename).read_text(encoding="utf-8")
         match = re.search(pattern, text, re.MULTILINE)
@@ -44,26 +43,39 @@ def _doi_checks(repo: Path, zenodo: dict[str, object]) -> list[tuple[str, bool, 
     )
     status = re.search(r'^  doi_status: "([^"]+)"$', config_text, re.MULTILINE)
     canonical = archived[1] if archived is not None else ""
-    valid_canonical = canonical_pattern.fullmatch(canonical) is not None
+    version = re.search(r'^  archived_version: "([^"]+)"$', config_text, re.MULTILINE)
+    archived_version = version[1] if version else ""
+    valid_canonical = (
+        canonical_pattern.fullmatch(canonical) is not None
+        and bool(archived_version)
+        and archived_version != __version__
+    )
     results: list[tuple[str, bool, str]] = [
         (
             "docs/manuscript/config.yaml",
-            valid_canonical and status is not None and canonical in status[1],
-            "doi consistency",
+            valid_canonical
+            and status is not None
+            and canonical in status[1]
+            and f"v{archived_version} " in status[1],
+            "archived version and DOI",
         )
     ]
     citations = (repo / "CITATION.cff").read_text(encoding="utf-8")
-    match = re.search(r'^doi: "([^"]+)"$', citations, re.MULTILINE)
-    message = re.search(r'^message: "([^"]*)"$', citations, re.MULTILINE)
+    current, _, references = citations.partition("\nreferences:\n")
+    archives = references.split("  - type: software\n")[1:]
     results.append(
         (
             "CITATION.cff",
             valid_canonical
-            and match is not None
-            and match[1] == canonical
-            and message is not None
-            and canonical in message[1],
-            "doi consistency",
+            and not re.search(r"^(?:doi|date-released):", current, re.MULTILINE)
+            and not re.search(r"^  - type: doi$", current, re.MULTILINE)
+            and canonical in current
+            and any(
+                f'    version: "{archived_version}"' in entry.splitlines()
+                and f'    doi: "{canonical}"' in entry.splitlines()
+                for entry in archives
+            ),
+            "archived DOI belongs to the cited release",
         )
     )
     notes = zenodo.get("notes")
@@ -80,7 +92,10 @@ def _doi_checks(repo: Path, zenodo: dict[str, object]) -> list[tuple[str, bool, 
     results.append(
         (
             "docs/manuscript/references.bib",
-            valid_canonical and match is not None and match[1].strip() == canonical,
+            valid_canonical
+            and match is not None
+            and match[1].strip() == canonical
+            and f"note = {{Version {archived_version};" in bibliography,
             "doi consistency",
         )
     )

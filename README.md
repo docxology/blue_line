@@ -1,6 +1,6 @@
 # blue_line
 
-**Blue Line v0.3.2** by Daniel Ari Friedman. [Verified v0.3.2 source archive](https://doi.org/10.5281/zenodo.24124418) · [Publication and citation guide](docs/publication.md)
+**Blue Line v2026.12.29** by Daniel Ari Friedman. [Verified v0.3.2 source archive](https://doi.org/10.5281/zenodo.24124418) · [Publication and citation guide](docs/publication.md)
 
 The verified v0.3.2 source archive and DOI identify the `v0.3.2` tag and
 release. The current development tree postdates that tag, so later checkouts

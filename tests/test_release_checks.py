@@ -16,7 +16,17 @@ from blue_line.version import __version__
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("mutation", ["none", "version", "license"])
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "none",
+        "version",
+        "license",
+        "archive_version",
+        "current_doi",
+        "bibliography_version",
+    ],
+)
 def test_publication_gate_with_real_negative_controls(tmp_path, mutation, capsys):
     for name in (
         "LICENSE",
@@ -33,6 +43,19 @@ def test_publication_gate_with_real_negative_controls(tmp_path, mutation, capsys
     if mutation == "version":
         cff.write_text(
             cff.read_text().replace(f"version: {__version__}", "version: 999.0.0")
+        )
+    if mutation == "archive_version":
+        cff.write_text(cff.read_text().replace('version: "0.3.2"', 'version: "0.2.0"'))
+    if mutation == "current_doi":
+        cff.write_text(
+            cff.read_text().replace(
+                "references:", 'doi: "10.5281/zenodo.24124418"\nreferences:'
+            )
+        )
+    if mutation == "bibliography_version":
+        bib = tmp_path / "docs/manuscript/references.bib"
+        bib.write_text(
+            bib.read_text().replace("Version 0.3.2;", f"Version {__version__};")
         )
     if mutation == "license":
         config = tmp_path / "docs/manuscript/config.yaml"

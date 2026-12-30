@@ -25,7 +25,7 @@ from .serialization import context_digest, replay_digest
 from .envelope import EnvelopeEligibilityError, envelope_digest
 from .validation import validate_registry
 
-__version__ = "0.3.2"
+__version__ = "2026.12.29"
 
 BLUE_LINE_ID = envelope_module.BLUE_LINE_ID
 ENVELOPE_SCHEMA = envelope_module.ENVELOPE_SCHEMA
