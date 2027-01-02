@@ -28,6 +28,15 @@ def reject_arguments(script: str, argv: list[str] | None = None) -> int | None:
     return 2
 
 
+def _unique_object_members(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    members: dict[str, object] = {}
+    for key, value in pairs:
+        if key in members:
+            raise DeclarationShapeError(repr(key), "duplicate JSON field")
+        members[key] = value
+    return members
+
+
 def read_file_main(argv: list[str] | None = None) -> int:
     """Read one declared commitment file described as JSON on argv.
 
@@ -65,13 +74,12 @@ def read_file_main(argv: list[str] | None = None) -> int:
         )
         return 2
     try:
-        payload = json.loads(argv[0])
+        payload = json.loads(argv[0], object_pairs_hook=_unique_object_members)
+        file = declaration_from_json(payload)
+        reading, surfaces = read_with_surfaces(file, as_of=as_of)
     except json.JSONDecodeError as exc:
         print(f"invalid JSON: {exc}", file=sys.stderr)
         return 2
-    try:
-        file = declaration_from_json(payload)
-        reading, surfaces = read_with_surfaces(file, as_of=as_of)
     except (DeclarationShapeError, ValueError) as error:
         print(f"invalid declaration: {error}", file=sys.stderr)
         return 2
