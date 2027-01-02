@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from blue_line.cli import read_file_main
 
 STALE_PAYLOAD = json.dumps(
@@ -19,6 +21,24 @@ def test_read_file_main_rejects_bad_json(capsys):
     assert read_file_main(["{not json"]) == 2
     captured = capsys.readouterr()
     assert captured.err
+    assert not captured.out
+
+
+@pytest.mark.parametrize(
+    ("payload", "field"),
+    [
+        ('{"tags": ["first"], "tags": ["second"]}', "tags"),
+        (
+            '{"dated_evidence": [{"label": "check_run", "noted_on": "2025-06-01", '
+            '"noted_on": "2026-06-01"}]}',
+            "noted_on",
+        ),
+    ],
+)
+def test_read_file_main_rejects_duplicate_json_fields(payload, field, capsys):
+    assert read_file_main([payload]) == 2
+    captured = capsys.readouterr()
+    assert f"{field!r}: duplicate JSON field" in captured.err
     assert not captured.out
 
 
